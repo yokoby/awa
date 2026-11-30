@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<title>awa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <div class="frame">
+    <div class="window-outer">
+      <div class="window-inner">
+        <div class="window-content">
+
+          <div class="hairline"></div>
+
+          <div class="titlebar-row drag">
+            <div class="logo"><span>awa</span></div>
+            <div class="tab-row no-drag">
+              <span class="tab active" data-tab="notes">notes</span>
+              <span class="tab" data-tab="settings">settings</span>
+            </div>
+            <div class="win-controls no-drag">
+              <span class="win-btn visible-mark hidden" id="btn-visible" title="screenshots can see awa, click to hide it again">[visible]</span>
+              <span class="win-btn" id="btn-lock">[lock]</span>
+              <span class="win-btn" id="btn-min">[-]</span>
+              <span class="win-btn" id="btn-max">[ ]</span>
+              <span class="win-btn" id="btn-close">[+]</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="body">
+            <div class="sidebar">
+              <div class="sidebar-content" id="sidebar-content">
+                <div class="sidebar-head">
+                  <span class="muted-label" id="note-count"></span>
+                  <span class="btn-bracket" id="note-new">[new]</span>
+                </div>
+                <div class="sidebar-search">
+                  <input class="search-box" id="note-search" placeholder="search" maxlength="200" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="note-list" id="note-list"></div>
+                <div class="tag-section hidden" id="tag-section">
+                  <div class="list-label">tags</div>
+                  <div class="tag-list" id="tag-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="v-divider"></div>
+
+            <div class="main">
+              <div class="view" id="view-notes">
+                <div class="notes-empty" id="notes-empty">
+                  <span class="muted-label">no note open</span>
+                  <span class="btn-bracket accent" id="note-new-empty">[new note]</span>
+                </div>
+                <div class="editor hidden" id="editor">
+                  <div class="view-header">
+                    <input class="note-title" id="note-title" maxlength="200" placeholder="untitled" autocomplete="off" spellcheck="false">
+                    <div class="view-actions">
+                      <span class="btn-bracket" id="note-pin">[pin]</span>
+                      <span class="btn-bracket" id="note-delete">[delete]</span>
+                    </div>
+                  </div>
+                  <div class="note-tags">
+                    <span class="tag-chips" id="tag-chips"></span>
+                    <input class="tag-input" id="tag-input" maxlength="40" placeholder="+ tag" autocomplete="off" spellcheck="false">
+                  </div>
+                  <textarea class="note-body" id="note-body" maxlength="1000000" placeholder="write something" autocomplete="off" spellcheck="false"></textarea>
+                </div>
+              </div>
+
+              <div class="view" id="view-settings">
+                <div class="view-header">
+                  <span class="view-title">settings</span>
+                </div>
+                <div class="muted-label setting-label">lock after idle</div>
+                <div class="setting-row">
+                  <input class="modal-input setting-number" id="set-idle" type="number" min="1" max="60" step="1">
+                  <span class="muted-label">minutes</span>
+                </div>
+                <div class="setting-note">awa also locks on win+l, on sleep and 30 seconds after it is minimized</div>
+                <div class="divider setting-divider"></div>
+                <div class="muted-label setting-label">lock hotkey</div>
+                <div class="setting-row">
+                  <input class="modal-input setting-hotkey" id="set-hotkey" readonly placeholder="none" autocomplete="off" spellcheck="false">
+                  <span class="btn-bracket" id="set-hotkey-clear">[clear]</span>
+                </div>
+                <div class="setting-note" id="set-hotkey-note"></div>
+                <div class="setting-note">click the box and press two of ctrl, alt, shift with a letter or digit, or ctrl or alt with an f key</div>
+                <div class="divider setting-divider"></div>
+                <div class="muted-label setting-label">clear copied text after</div>
+                <div class="setting-row">
+                  <input class="modal-input setting-number" id="set-clip" type="number" min="5" max="300" step="1">
+                  <span class="muted-label">seconds</span>
+                </div>
+                <div class="setting-note">also when awa locks or quits. something you copied elsewhere since then is left alone</div>
+                <div class="divider setting-divider"></div>
+                <div class="muted-label setting-label">screenshots and screen sharing</div>
+                <div class="setting-row">
+                  <span class="btn-bracket" id="set-visible">[blank]</span>
+                </div>
+                <div class="setting-note">awa is blank in screenshots, screen shares and alt+tab. showing it lasts until the next lock, and anything recording the screen can then see and save your notes</div>
+                <div class="divider setting-divider"></div>
+                <div class="muted-label setting-label">import from standard notes</div>
+                <div class="setting-row">
+                  <span class="btn-bracket" id="set-import">[pick backup file]</span>
+                </div>
+                <div class="setting-note" id="set-import-result"></div>
+                <div class="setting-note">pick the decrypted backup from standard notes, taken out of its zip. that file is plain text, delete it once your notes are here. vault.awa.bak1 keeps the vault from right before the import</div>
+                <div class="divider setting-divider"></div>
+                <div class="muted-label setting-label">change password</div>
+                <div class="setting-pass">
+                  <input class="modal-input" id="pass-old" type="password" autocomplete="off" placeholder="current password">
+                  <input class="modal-input" id="pass-new" type="password" autocomplete="off" placeholder="new password">
+                  <input class="modal-input" id="pass-confirm" type="password" autocomplete="off" placeholder="new password again">
+                  <div class="unlock-error" id="pass-error"></div>
+                  <span class="btn-bracket accent" id="pass-submit">[change password]</span>
+                </div>
+                <div class="setting-note">the backups are sealed again too, after this only the new password opens them. there is still no recovery</div>
+              </div>
+            </div>
+
+            <div class="unlock-screen" id="unlock-screen">
+              <div class="modal-box">
+                <div class="modal-title" id="unlock-title"></div>
+                <input class="modal-input" id="unlock-password" type="password" autocomplete="off" placeholder="password">
+                <input class="modal-input hidden" id="unlock-confirm" type="password" autocomplete="off" placeholder="password again">
+                <div class="setting-note hidden" id="unlock-warning">there is no recovery. forget this password and your notes are gone for good.</div>
+                <div class="unlock-error" id="unlock-error"></div>
+                <div class="modal-actions">
+                  <span class="btn-bracket accent" id="unlock-submit"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-overlay hidden" id="modal-overlay">
+            <div class="modal-box">
+              <div class="modal-title" id="modal-title"></div>
+              <div class="modal-actions">
+                <span class="btn-bracket" id="modal-no">[no]</span>
+                <span class="btn-bracket accent" id="modal-yes">[yes]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="toast-container" id="toast-container"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

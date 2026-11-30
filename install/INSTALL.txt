@@ -1,0 +1,10 @@
+awa, encrypted local notes
+
+install: extract the whole zip, then double click install.cmd. no admin rights, no internet needed.
+awa goes to %LOCALAPPDATA%\Programs\awa and gets a start menu shortcut, a desktop one if you say y.
+update: extract the new zip and run install.cmd again. a running awa is closed first.
+uninstall: run uninstall.cmd from the same folder. it removes the app and its shortcuts only.
+
+your notes live in %APPDATA%\awa (vault.awa and its .bak files). install and uninstall never touch it.
+copy vault.awa somewhere safe now and then, that is your real backup.
+awa.exe is not signed. if windows smartscreen warns on install.cmd, pick more info, then run anyway.

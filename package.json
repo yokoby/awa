@@ -1,0 +1,29 @@
+{
+  "name": "awa",
+  "productName": "awa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "local only, encrypted plain text notes",
+  "author": "yokoby",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/run.js",
+    "test:clip": "node test/e2e/run.js clip",
+    "pack": "electron-packager . awa --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/icon.ico --app-copyright=yokoby --win32metadata.CompanyName=yokoby --win32metadata.ProductName=awa --win32metadata.FileDescription=awa \"--ignore=^/dist\" \"--ignore=^/assets\" \"--ignore=^/install\" \"--ignore=^/probe\" \"--ignore=^/test\" \"--ignore=^/README\\.md\" \"--ignore=^/docs\" \"--ignore=^/\\.\" \"--ignore=^/node_modules/\\.package-lock\\.json$\"",
+    "test:packed": "node test/e2e/packed.js",
+    "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File install/zip.ps1",
+    "test:install": "node test/e2e/install.js",
+    "probe:crypto": "electron probe/crypto.js",
+    "probe:clipboard": "electron probe/clipboard.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^44.11.3"
+  },
+  "dependencies": {
+    "libsodium-wrappers-sumo": "^0.8.4"
+  }
+}
